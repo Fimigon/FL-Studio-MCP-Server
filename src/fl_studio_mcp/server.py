@@ -7,7 +7,7 @@ FL-side setup. Remaining work is tracked in BACKLOG.md.
 """
 from mcp.server.mcpserver import MCPServer
 
-from fl_studio_mcp.routes import flapi_route, pyflp_route, script_route
+from fl_studio_mcp.routes import edit_route, flapi_route, pyflp_route, script_route
 
 mcp = MCPServer("fl-studio-mcp")
 
@@ -22,12 +22,12 @@ def ping() -> str:
 def routes() -> str:
     """Show the three FL Studio integration routes and their status."""
     return "\n".join(
-        [pyflp_route.status(), flapi_route.status(), script_route.status()]
+        [pyflp_route.status(), edit_route.status(), flapi_route.status(), script_route.status()]
     )
 
 
 # Register each route's tools. Route A is live; B/C register their (stub) tools too.
-for _route in (pyflp_route, flapi_route, script_route):
+for _route in (pyflp_route, edit_route, flapi_route, script_route):
     _register = getattr(_route, "register", None)
     if callable(_register):
         _register(mcp)
